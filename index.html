@@ -1,61 +1,128 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Umudiho - Music Without Borders</title>
-
-    <style>
-        body {
-            background-color: #121212;
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin: 0;
-            padding: 30px;
-        }
-
-        h1 {
-            color: #1DB954;
-            font-size: 45px;
-        }
-
-        button {
-            background-color: #1DB954;
-            color: white;
-            border: none;
-            padding: 15px 25px;
-            margin: 10px;
-            border-radius: 25px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        footer {
-            margin-top: 60px;
-            color: #aaaaaa;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Umudiho</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #14100d;
+      color: #f5efe6;
+      line-height: 1.6;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: #1f1813;
+    }
+    .logo { font-size: 1.4rem; font-weight: bold; color: #f2a93b; }
+    .langs button {
+      background: transparent;
+      color: #f5efe6;
+      border: 1px solid #f2a93b;
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-left: 4px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .langs button.active { background: #f2a93b; color: #14100d; }
+    main { max-width: 720px; margin: 0 auto; padding: 40px 20px; text-align: center; }
+    h1 { font-size: 2rem; margin-bottom: 12px; color: #f2a93b; }
+    .intro { font-size: 1.1rem; margin-bottom: 30px; }
+    .cards { display: grid; gap: 16px; text-align: left; }
+    .card { background: #1f1813; border-radius: 10px; padding: 18px; }
+    .card h2 { font-size: 1.1rem; margin-bottom: 6px; color: #f2a93b; }
+    footer { text-align: center; padding: 24px; font-size: 0.85rem; opacity: 0.7; }
+  </style>
 </head>
-
 <body>
+  <header>
+    <div class="logo">Umudiho</div>
+    <div class="langs">
+      <button data-lang="fr" class="active">FR</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="nl">NL</button>
+      <button data-lang="rn">RN</button>
+      <button data-lang="sw">SW</button>
+    </div>
+  </header>
 
-    <h1>UMUDIHO</h1>
+  <main>
+    <h1 id="title"></h1>
+    <p class="intro" id="intro"></p>
+    <div class="cards">
+      <div class="card"><h2 id="c1t"></h2><p id="c1p"></p></div>
+      <div class="card"><h2 id="c2t"></h2><p id="c2p"></p></div>
+      <div class="card"><h2 id="c3t"></h2><p id="c3p"></p></div>
+    </div>
+  </main>
 
-    <h2>Music Without Borders</h2>
+  <footer id="footer"></footer>
 
-    <p>Discover artists. Listen to music. Connect with the world.</p>
+  <script>
+    const T = {
+      fr: {
+        title: "Musique sans frontières",
+        intro: "Umudiho est une plateforme internationale où les artistes publient leur musique et où le public l'écoute, avec transparence des revenus.",
+        c1t: "Pour les artistes", c1p: "Publiez vos œuvres, gardez la propriété de votre musique et recevez 80 % des revenus.",
+        c2t: "Pour le public", c2p: "Écoutez de la musique de qualité grâce à un abonnement mensuel simple.",
+        c3t: "Bientôt", c3p: "Site web, application Android et application iOS.",
+        footer: "Umudiho – projet en cours de développement"
+      },
+      en: {
+        title: "Music without borders",
+        intro: "Umudiho is an international platform where artists publish their music and audiences listen to it, with revenue transparency.",
+        c1t: "For artists", c1p: "Publish your work, keep ownership of your music and receive 80% of the revenue.",
+        c2t: "For listeners", c2p: "Enjoy quality music with a simple monthly subscription.",
+        c3t: "Coming soon", c3p: "Website, Android app and iOS app.",
+        footer: "Umudiho – project under development"
+      },
+      nl: {
+        title: "Muziek zonder grenzen",
+        intro: "Umudiho is een internationaal platform waar artiesten hun muziek publiceren en het publiek ernaar luistert, met transparantie over inkomsten.",
+        c1t: "Voor artiesten", c1p: "Publiceer je werk, blijf eigenaar van je muziek en ontvang 80 % van de inkomsten.",
+        c2t: "Voor luisteraars", c2p: "Luister naar kwaliteitsmuziek met een eenvoudig maandabonnement.",
+        c3t: "Binnenkort", c3p: "Website, Android-app en iOS-app.",
+        footer: "Umudiho – project in ontwikkeling"
+      },
+      rn: {
+        title: "Umuzika udafise imipaka",
+        intro: "Umudiho ni urubuga rwo ku rwego mpuzamakungu abahanzi bashyirako umuzika wabo, rubanda na rwo rukawutega amatwi, hakaba ukuri ku vyinjiye.",
+        c1t: "Ku bahanzi", c1p: "Shiraho ibihangano vyawe, ugumane umuzika wawe, uronke 80 % y'amafaranga.",
+        c2t: "Kuri rubanda", c2p: "Tega amatwi umuzika mwiza ukoresheje kwishura buri kwezi.",
+        c3t: "Vuba", c3p: "Urubuga rwa interineti, porogaramu ya Android na porogaramu ya iOS.",
+        footer: "Umudiho – umushinga uriko urubakwa"
+      },
+      sw: {
+        title: "Muziki bila mipaka",
+        intro: "Umudiho ni jukwaa la kimataifa ambapo wasanii huchapisha muziki wao na umma huusikiliza, kukiwa na uwazi wa mapato.",
+        c1t: "Kwa wasanii", c1p: "Chapisha kazi zako, baki mmiliki wa muziki wako na upokee asilimia 80 ya mapato.",
+        c2t: "Kwa wasikilizaji", c2p: "Sikiliza muziki bora kwa usajili rahisi wa kila mwezi.",
+        c3t: "Hivi karibuni", c3p: "Tovuti, programu ya Android na programu ya iOS.",
+        footer: "Umudiho – mradi unaendelea kutengenezwa"
+      }
+    };
 
-    <button>Create an account</button>
+    function setLang(l) {
+      const d = T[l];
+      for (const k in d) { document.getElementById(k).textContent = d[k]; }
+      document.documentElement.lang = l === 'rn' ? 'rn' : l;
+      document.querySelectorAll('.langs button').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === l);
+      });
+      localStorage.setItem('umudiho-lang', l);
+    }
 
-    <button>Log in</button>
+    document.querySelectorAll('.langs button').forEach(b => {
+      b.addEventListener('click', () => setLang(b.dataset.lang));
+    });
 
-    <button>Join as an artist</button>
-
-    <footer>
-        © 2026 Umudiho | El Bishasha Consult
-    </footer>
-
+    setLang(localStorage.getItem('umudiho-lang') || 'fr');
+  </script>
 </body>
 </html>
