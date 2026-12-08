@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Umudiho – Artistes</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #14100d;
+      color: #f5efe6;
+      line-height: 1.6;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 16px 20px;
+      background: #1f1813;
+    }
+    .logo { font-size: 1.4rem; font-weight: bold; color: #f2a93b; text-decoration: none; }
+    .langs button {
+      background: transparent;
+      color: #f5efe6;
+      border: 1px solid #f2a93b;
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-left: 4px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .langs button.active { background: #f2a93b; color: #14100d; }
+    main { max-width: 720px; margin: 0 auto; padding: 30px 20px; }
+    h1 { font-size: 1.8rem; color: #f2a93b; margin-bottom: 8px; text-align: center; }
+    .sub { text-align: center; margin-bottom: 28px; opacity: 0.85; }
+    .artist {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #1f1813;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .avatar {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #f2a93b;
+      color: #14100d;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; font-weight: bold;
+      flex-shrink: 0;
+    }
+    .info { flex: 1; }
+    .info h2 { font-size: 1.1rem; }
+    .info p { font-size: 0.9rem; opacity: 0.8; }
+    .play {
+      background: #f2a93b;
+      color: #14100d;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .note { text-align: center; font-size: 0.85rem; opacity: 0.6; margin-top: 20px; }
+    .back { display: block; text-align: center; margin: 24px 0; color: #f2a93b; }
+    footer { text-align: center; padding: 24px; font-size: 0.85rem; opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Umudiho</a>
+    <div class="langs">
+      <button data-lang="fr" class="active">FR</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="nl">NL</button>
+      <button data-lang="rn">RN</button>
+      <button data-lang="sw">SW</button>
+    </div>
+  </header>
+
+  <main>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+
+    <div class="artist">
+      <div class="avatar">A</div>
+      <div class="info"><h2>Artiste Exemple 1</h2><p id="g1"></p></div>
+      <button class="play" data-i="play"></button>
+    </div>
+
+    <div class="artist">
+      <div class="avatar">B</div>
+      <div class="info"><h2>Artiste Exemple 2</h2><p id="g2"></p></div>
+      <button class="play" data-i="play"></button>
+    </div>
+
+    <div class="artist">
+      <div class="avatar">C</div>
+      <div class="info"><h2>Artiste Exemple 3</h2><p id="g3"></p></div>
+      <button class="play" data-i="play"></button>
+    </div>
+
+    <p class="note" id="note"></p>
+    <a class="back" href="index.html" id="back"></a>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script>
+    const T = {
+      fr: {
+        title: "Nos artistes", sub: "Découvrez les artistes d'Umudiho.",
+        g1: "Afro-pop", g2: "Rumba", g3: "Traditionnel",
+        play: "Écouter",
+        note: "Artistes d'exemple : la vraie liste arrive bientôt.",
+        back: "← Retour à l'accueil",
+        footer: "Umudiho – projet en cours de développement"
+      },
+      en: {
+        title: "Our artists", sub: "Discover Umudiho's artists.",
+        g1: "Afro-pop", g2: "Rumba", g3: "Traditional",
+        play: "Listen",
+        note: "Sample artists: the real list is coming soon.",
+        back: "← Back to home",
+        footer: "Umudiho – project under development"
+      },
+      nl: {
+        title: "Onze artiesten", sub: "Ontdek de artiesten van Umudiho.",
+        g1: "Afro-pop", g2: "Rumba", g3: "Traditioneel",
+        play: "Luisteren",
+        note: "Voorbeeldartiesten: de echte lijst komt binnenkort.",
+        back: "← Terug naar start",
+        footer: "Umudiho – project in ontwikkeling"
+      },
+      rn: {
+        title: "Abahanzi bacu", sub: "Menya abahanzi b'Umudiho.",
+        g1: "Afro-pop", g2: "Rumba", g3: "Gakondo",
+        play: "Tega amatwi",
+        note: "Abahanzi b'akarorero: urutonde nyarwo ruraza vuba.",
+        back: "← Subira ku rupapuro rw'intango",
+        footer: "Umudiho – umushinga uriko urubakwa"
+      },
+      sw: {
+        title: "Wasanii wetu", sub: "Gundua wasanii wa Umudiho.",
+        g1: "Afro-pop", g2: "Rumba", g3: "Asilia",
+        play: "Sikiliza",
+        note: "Wasanii wa mfano: orodha halisi inakuja hivi karibuni.",
+        back: "← Rudi mwanzo",
+        footer: "Umudiho – mradi unaendelea kutengenezwa"
+      }
+    };
+
+    function setLang(l) {
+      const d = T[l];
+      ['title','sub','g1','g2','g3','note','back','footer'].forEach(k => {
+        document.getElementById(k).textContent = d[k];
+      });
+      document.querySelectorAll('[data-i="play"]').forEach(b => b.textContent = d.play);
+      document.documentElement.lang = l;
+      document.querySelectorAll('.langs button').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === l);
+      });
+      localStorage.setItem('umudiho-lang', l);
+    }
+
+    document.querySelectorAll('.langs button').forEach(b => {
+      b.addEventListener('click', () => setLang(b.dataset.lang));
+    });
+
+    setLang(localStorage.getItem('umudiho-lang') || 'fr');
+  </script>
+</body>
+</html>
